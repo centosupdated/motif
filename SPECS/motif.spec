@@ -1,7 +1,7 @@
 Summary: Run-time libraries and programs
 Name: motif
 Version: 2.3.4
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: LGPLv2+
 Group: System Environment/Libraries
 Source: http://downloads.sf.net/motif/motif-%{version}-src.tgz
@@ -32,6 +32,8 @@ Patch43: openMotif-2.3.0-rgbtxt.patch
 Patch45: motif-2.3.4-mwmrc_dir.patch
 Patch46: motif-2.3.4-bindings.patch
 Patch47: openMotif-2.3.0-no_X11R6.patch
+Patch48: openmotif-2.3.1-rhbz_997241.patch
+Patch49: motif-2.3.5-motifzone_1654.patch
 
 Conflicts: lesstif <= 0.92.32-6
 
@@ -72,6 +74,8 @@ This package contains the static Motif libraries.
 %patch45 -p1 -b .mwmrc_dir
 %patch46 -p1 -b .bindings
 %patch47 -p1 -b .no_X11R6
+%patch48 -p1 -b .rhbz_997241
+%patch49 -p1 -b .motifzone_1654
 
 %build
 CFLAGS="$RPM_OPT_FLAGS -D_FILE_OFFSET_BITS=64" \
@@ -126,6 +130,12 @@ rm -rf %{buildroot}
 %{_libdir}/lib*.a
 
 %changelog
+* Mon Jun 13 2016 Thomas Woerner <twoerner@redhat.com> - 2.3.4-8
+- mwm: do not see outline of window when moving (RHBZ#1080548)
+  Clone of RHBZ#997241
+- Fixed rendering issues seen while scrolling window (RHBZ#1134365)
+  (MotifZone bug #1654)
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.3.4-7
 - Mass rebuild 2014-01-24
 
