@@ -1,7 +1,7 @@
 Summary: Run-time libraries and programs
 Name: motif
 Version: 2.3.4
-Release: 26%{?dist}
+Release: 27%{?dist}
 License: LGPLv2+
 Source: http://downloads.sf.net/motif/motif-%{version}-src.tgz
 Source1: xmbind
@@ -38,6 +38,8 @@ Patch54: motifzone_1612.patch
 
 # FTBFS #1448819
 Patch48: motif-2.3.4-Fix-issues-with-Werror-format-security.patch
+# rhbz#2125560
+Patch55: 0001-EditresCom-Fix-build-with-modern-systems.patch
 
 Conflicts: lesstif <= 0.92.32-6
 
@@ -83,6 +85,7 @@ This package contains the static Motif libraries.
 %patch52 -p1 -b .revert-of-motifzone_1565
 %patch53 -p1 -b .motifzone_1660
 %patch54 -p1 -b .motifzone_1612
+%patch55 -p1 -b .long_bit
 
 %build
 ./autogen.sh
@@ -132,6 +135,9 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_libdir}/lib*.a
 
 %changelog
+* Mon Sep 26 2022 Olivier Fourdan <ofourdan@redhat.com> - 2.3.4-27
+- Fix LONG_BIT definition missing (rhbz#2125560)
+
 * Thu May 12 2022 Mika Penttila <mpenttil@redhat.com> - 2.3.4-26
 - Added patches from rhel-7
 
